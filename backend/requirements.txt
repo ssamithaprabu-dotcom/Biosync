@@ -1,0 +1,14 @@
+fastapi
+uvicorn
+python-dotenv
+pydantic
+python-multipart
+requests
+sqlalchemy
+
+# ── Local AI models ──────────────────────────────────────
+transformers>=4.38.0
+torch
+Pillow
+sentence-transformers>=2.6.0
+accelerate

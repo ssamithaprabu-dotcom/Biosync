@@ -1,0 +1,8 @@
+{
+  "name": "biosync",
+  "version": "1.0.0",
+  "description": "BioSync AI Health Platform",
+  "scripts": {
+    "dev": "npx serve ."
+  }
+}

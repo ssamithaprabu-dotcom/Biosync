@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BioSync AI Health — Dashboard</title>
+  <meta name="description" content="BioSync AI Health — AI-assisted medical diagnosis platform for healthcare workers in rural India."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="app.css"/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<!-- ══ MOBILE TOGGLE ══ -->
+<button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" title="Toggle Sidebar">
+  <i class="ph ph-list"></i>
+</button>
+
+<!-- ══ SIDEBAR OVERLAY ══ -->
+<div class="sidebar-overlay" id="sidebarOverlay" onclick="closeSidebar()"></div>
+
+<!-- ══════════════════════════════════════════════════════════
+     SIDEBAR
+════════════════════════════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <!-- Logo -->
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-icon">
+      <i class="ph ph-heartbeat"></i>
+    </div>
+    <div class="sidebar-logo-text">
+      <span class="brand" data-i18n="BioSync AI">BioSync AI</span>
+      <span class="tagline" data-i18n="Healthcare Platform">Healthcare Platform</span>
+    </div>
+  </div>
+
+  <!-- Nav -->
+  <nav class="sidebar-nav">
+    <span class="nav-section-label" data-i18n="Main Menu">Main Menu</span>
+
+    <div class="nav-item" id="nav-home" onclick="navigate('home')">
+      <i class="ph ph-house-simple nav-icon"></i>
+      <span data-i18n="Home">Home</span>
+    </div>
+
+    <div class="nav-item" id="nav-diagnosis" onclick="navigate('diagnosis')">
+      <i class="ph ph-stethoscope nav-icon"></i>
+      <span data-i18n="Start Diagnosis">Start Diagnosis</span>
+    </div>
+
+    <div class="nav-item" id="nav-records" onclick="navigate('records')">
+      <i class="ph ph-folder-open nav-icon"></i>
+      <span data-i18n="Records">Records</span>
+    </div>
+
+    <div class="nav-item" id="nav-hospitals" onclick="navigate('hospitals')">
+      <i class="ph ph-hospital nav-icon"></i>
+      <span data-i18n="Hospitals">Hospitals</span>
+    </div>
+
+    <div class="nav-item" id="nav-appointments" onclick="navigate('appointments')">
+      <i class="ph ph-calendar-check nav-icon"></i>
+      <span data-i18n="Appointments">Appointments</span>
+    </div>
+
+    <div class="nav-item" id="nav-reminders" onclick="navigate('reminders')">
+      <i class="ph ph-bell nav-icon"></i>
+      <span data-i18n="Reminders">Reminders</span>
+    </div>
+
+    <span class="nav-section-label" style="margin-top:12px;" data-i18n="Account">Account</span>
+
+    <div class="nav-item" id="nav-admin" onclick="navigate('admin')">
+      <i class="ph ph-user-gear nav-icon"></i>
+      <span data-i18n="Admin">Admin</span>
+    </div>
+  </nav>
+
+  <!-- Bottom: Sign Out -->
+  <div class="sidebar-bottom">
+    <div class="nav-item signout" onclick="handleSignOut()">
+      <i class="ph ph-sign-out nav-icon"></i>
+      <span data-i18n="Sign Out">Sign Out</span>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════════════════════════════
+     TOP BAR
+════════════════════════════════════════════════════════════ -->
+<header class="topbar" id="topbar">
+  <div class="topbar-left">
+    <div>
+      <div class="topbar-title" id="topbar-title" data-i18n="Home">Home</div>
+      <div class="topbar-breadcrumb" id="topbar-breadcrumb" data-i18n="BioSync AI Health › Home">BioSync AI Health › Home</div>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <!-- Notifications -->
+    <div class="topbar-notification" title="Notifications">
+      <i class="ph ph-bell"></i>
+      <span class="notification-dot"></span>
+    </div>
+    <!-- Help -->
+    <div class="topbar-notification" title="Help" style="background:transparent; border:1.5px solid var(--gray-200);">
+      <i class="ph ph-question"></i>
+    </div>
+
+    <!-- ══ LANGUAGE SELECTOR ══ -->
+    <div class="lang-selector" id="lang-selector">
+      <button class="lang-btn" id="lang-btn" onclick="toggleLangDropdown(event)" title="Select Language">
+        <i class="ph ph-globe lang-globe"></i>
+        <span id="lang-label" data-i18n="English">English</span>
+        <i class="ph ph-caret-down lang-caret"></i>
+      </button>
+      <div class="lang-dropdown" id="lang-dropdown">
+        <div class="lang-dropdown-header" data-i18n="Select Language">Select Language</div>
+        <!-- options injected by i18n.js init -->
+      </div>
+    </div>
+
+    <!-- Profile -->
+    <div class="topbar-profile" id="topbar-profile" onclick="navigate('admin')">
+      <div class="profile-avatar" id="profile-avatar">PS</div>
+      <div class="profile-info">
+        <div class="name">Priya Sharma</div>
+        <div class="role" data-i18n="Healthcare Worker">Healthcare Worker</div>
+      </div>
+      <i class="ph ph-caret-down" style="color:var(--gray-400); font-size:14px;"></i>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════════════════════════════
+     MAIN CONTENT
+════════════════════════════════════════════════════════════ -->
+<main class="main-content" id="main-content">
+  <!-- Pages are injected here by app.js -->
+</main>
+
+<!-- ══ TOAST CONTAINER ══ -->
+<div class="toast-container" id="toast-container"></div>
+
+<script type="module" src="i18n.js"></script>
+<script src="data.js"></script>
+<script src="pages/home.js"></script>
+<script src="pages/diagnosis.js"></script>
+<script src="pages/records.js"></script>
+<script src="pages/hospitals.js"></script>
+<script src="pages/appointments.js"></script>
+<script src="pages/reminders.js"></script>
+<script src="pages/admin.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
